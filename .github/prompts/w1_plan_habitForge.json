@@ -1,0 +1,3729 @@
+{
+  "responderUsername": "GitHub Copilot",
+  "initialLocation": "panel",
+  "requests": [
+    {
+      "requestId": "request_823d7aba-b599-4a65-ba72-3f0e9dbe3c41",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 6980
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 158,
+              "endColumn": 143
+            },
+            "text": "# HabitForge — A Habit Tracker & Accountability Platform\r\n\r\nThis is a web-based application designed to help users build positive habits or break negative ones through daily tracking, streak visualization, and social accountability.\r\n\r\n---\r\n\r\n## Core Capabilities\r\n\r\nHabitForge allows:\r\n\r\n- **Users** to create, track, and manage their habits (both building and breaking habits)  \r\n- **Accountability Partners** to monitor each other's progress and provide motivation  \r\n- **Administrators** to manage users, moderate content, and ensure platform integrity  \r\n\r\n---\r\n\r\n## Key User Stories\r\n\r\n| ID | As a... | I want to... | So that... |\r\n|----|---------|-------------|------------|\r\n| US-01 | User | create and manage habits | I can track behaviors I want to improve |\r\n| US-02 | User | log daily check-ins | I can stay consistent and accountable |\r\n| US-03 | User | view my streaks and progress | I stay motivated by seeing results |\r\n| US-04 | User | edit or delete habits | I can adjust my goals over time |\r\n| US-05 | User | invite an accountability partner | I can stay committed with external support |\r\n| US-06 | Partner | view my partner’s progress | I can encourage them and keep them accountable |\r\n| US-07 | User | receive reminders or notifications | I don’t forget to log my habits |\r\n| US-08 | Admin | manage users and reported content | the platform remains safe and reliable |\r\n\r\n---\r\n\r\n## “But what if…?” Questions & Quality Attributes\r\n\r\n### US-01: User creates and manages habits\r\n\r\n- **But what if a user creates hundreds of habits?**  \r\n  → *Performance, Scalability*\r\n\r\n- **But what if the system needs to support new habit types in the future?**  \r\n  → *Modifiability*\r\n\r\n---\r\n\r\n### US-02: User logs daily check-ins\r\n\r\n- **But what if many users log check-ins at the same time (e.g., midnight)?**  \r\n  → *Scalability, Performance*\r\n\r\n- **But what if a check-in fails due to network issues?**  \r\n  → *Availability, Reliability*\r\n\r\n---\r\n\r\n### US-03: User views streaks and progress\r\n\r\n- **But what if streak calculations become slow with large datasets?**  \r\n  → *Performance*\r\n\r\n- **But what if the streak logic changes (e.g., flexible schedules)?**  \r\n  → *Modifiability, Testability*\r\n\r\n---\r\n\r\n### US-04: User edits or deletes habits\r\n\r\n- **But what if deleting a habit causes inconsistent data (e.g., orphaned check-ins)?**  \r\n  → *Data Integrity, Security*\r\n\r\n- **But what if users accidentally delete important habits?**  \r\n  → *Usability*\r\n\r\n---\r\n\r\n### US-05: User invites an accountability partner\r\n\r\n- **But what if invitations are abused (spam or harassment)?**  \r\n  → *Security*\r\n\r\n- **But what if the partner system needs expansion (groups instead of pairs)?**  \r\n  → *Scalability, Modifiability*\r\n\r\n---\r\n\r\n### US-06: Partner views progress\r\n\r\n- **But what if unauthorized users try to access private habit data?**  \r\n  → *Security*\r\n\r\n- **But what if real-time updates are expected but not supported?**  \r\n  → *Usability, Availability*\r\n\r\n---\r\n\r\n### US-07: User receives reminders\r\n\r\n- **But what if notifications fail or are delayed?**  \r\n  → *Availability*\r\n\r\n- **But what if users want customizable notification settings?**  \r\n  → *Usability, Modifiability*\r\n\r\n---\r\n\r\n### US-08: Admin manages users\r\n\r\n- **But what if admin actions accidentally delete critical data?**  \r\n  → *Security, Reliability*\r\n\r\n- **But what if the number of users grows significantly?**  \r\n  → *Scalability*\r\n\r\n---\r\n\r\n## Summary of Key Quality Attributes\r\n\r\n- **Performance** → Fast habit tracking and streak calculations  \r\n- **Scalability** → Supporting many users and habits  \r\n- **Availability** → Reliable daily check-ins and access  \r\n- **Security** → Protecting user data and relationships  \r\n- **Modifiability** → Adapting habit logic and features  \r\n- **Testability** → Ensuring correctness of streak logic and APIs  \r\n- **Usability** → Simple, motivating user experience  \r\n- **Deployability** → Easy local setup and iteration.  Now please define the quality attribute scenarios for the “what if…” questions!\r\n\r\nA quality attribute scenario makes a vague requirement concrete and testable. It has six parts:\r\n\r\n| Part | Description | Example |\r\n|------|-------------|---------|\r\n| **Source** | Who or what triggers the scenario | 10,000 concurrent users |\r\n| **Stimulus** | What happens | Submit ticket purchase requests |\r\n| **Artifact** | What part of the system is affected | Booking service |\r\n| **Environment** | Under what conditions | Normal operation, peak load |\r\n| **Response** | What the system does | Processes all requests, no double-booking |\r\n| **Response Measure** | How we measure success | 99.9% of requests complete in < 2 seconds |\r\n\r\nPlease, write down each scenario and add the user-story id and the quality attribute to it! Now prioritize the Quality Attribute Scenarios!\r\n\r\nVote on which scenarios matter most. Use two criteria:\r\n- **Business importance**: How critical is this to the success of the product?\r\n- **Technical risk**: How hard is this to achieve? What's the risk of getting it wrong?\r\n\r\nRate each scenario on both dimensions (High / Medium / Low). Scenarios that are **High importance AND High risk** are your **architectural drivers**.\r\n\r\nPlease, create a table including the given scenario, its business importance, technical risk and a “why?”. Now, we are creating a decision matrix. First of all, we have to derive criteria from the quality attribute priorities. Please from criterion from each architectural driver! Also, we can add those scenarios that had HIGH business importance and MEDIUM technical risk together.\r\n\r\nForm the criteria in a table that includes two columns: criterion and “why it matters?”. Now, please assign weights to each criterion based on their importance considering the project work. Distribute 100 points across criteria based on the Quality Attribute Workshop results! Now I would like to find a suitable frontend framework for my project. Please, research at maximum 4 realistic options! Rate each option against each criterion on a scale of 1–5:\r\n\r\n| | 1 | 2 | 3 | 4 | 5 |\r\n|---|---|---|---|---|---|\r\n| **Meaning** | Poor | Below average | Adequate | Good | Excellent |. Multiply each score by the criterion weight, then sum for each option. Now I would like to find a suitable backend framework for my project. Please, research at maximum 4 realistic options! Rate each option against each criterion on a scale of 1–5:\r\n\r\n| | 1 | 2 | 3 | 4 | 5 |\r\n|---|---|---|---|---|---|\r\n| **Meaning** | Poor | Below average | Adequate | Good | Excellent |.  Multiply each score by the criterion weight, then sum for each option. Now I would like to find a suitable database for my project. Please, research at maximum 4 realistic options! Rate each option against each criterion on a scale of 1–5:\r\n\r\n| | 1 | 2 | 3 | 4 | 5 |\r\n|---|---|---|---|---|---|\r\n| **Meaning** | Poor | Below average | Adequate | Good | Excellent |. Multiply each score by the criterion weight, then sum for each option.  ",
+            "kind": "text"
+          },
+          {
+            "range": {
+              "start": 6980,
+              "endExclusive": 6991
+            },
+            "editorRange": {
+              "startLineNumber": 158,
+              "startColumn": 143,
+              "endLineNumber": 158,
+              "endColumn": 154
+            },
+            "toolName": "createFile",
+            "toolId": "copilot_createFile",
+            "displayName": "Create File",
+            "kind": "tool"
+          },
+          {
+            "range": {
+              "start": 6991,
+              "endExclusive": 7117
+            },
+            "editorRange": {
+              "startLineNumber": 158,
+              "startColumn": 154,
+              "endLineNumber": 158,
+              "endColumn": 280
+            },
+            "text": " the plan as is into an untitled file (`untitled:plan-${camelCaseName}.prompt.md` without frontmatter) for further refinement.",
+            "kind": "text"
+          }
+        ],
+        "text": "# HabitForge — A Habit Tracker & Accountability Platform\r\n\r\nThis is a web-based application designed to help users build positive habits or break negative ones through daily tracking, streak visualization, and social accountability.\r\n\r\n---\r\n\r\n## Core Capabilities\r\n\r\nHabitForge allows:\r\n\r\n- **Users** to create, track, and manage their habits (both building and breaking habits)  \r\n- **Accountability Partners** to monitor each other's progress and provide motivation  \r\n- **Administrators** to manage users, moderate content, and ensure platform integrity  \r\n\r\n---\r\n\r\n## Key User Stories\r\n\r\n| ID | As a... | I want to... | So that... |\r\n|----|---------|-------------|------------|\r\n| US-01 | User | create and manage habits | I can track behaviors I want to improve |\r\n| US-02 | User | log daily check-ins | I can stay consistent and accountable |\r\n| US-03 | User | view my streaks and progress | I stay motivated by seeing results |\r\n| US-04 | User | edit or delete habits | I can adjust my goals over time |\r\n| US-05 | User | invite an accountability partner | I can stay committed with external support |\r\n| US-06 | Partner | view my partner’s progress | I can encourage them and keep them accountable |\r\n| US-07 | User | receive reminders or notifications | I don’t forget to log my habits |\r\n| US-08 | Admin | manage users and reported content | the platform remains safe and reliable |\r\n\r\n---\r\n\r\n## “But what if…?” Questions & Quality Attributes\r\n\r\n### US-01: User creates and manages habits\r\n\r\n- **But what if a user creates hundreds of habits?**  \r\n  → *Performance, Scalability*\r\n\r\n- **But what if the system needs to support new habit types in the future?**  \r\n  → *Modifiability*\r\n\r\n---\r\n\r\n### US-02: User logs daily check-ins\r\n\r\n- **But what if many users log check-ins at the same time (e.g., midnight)?**  \r\n  → *Scalability, Performance*\r\n\r\n- **But what if a check-in fails due to network issues?**  \r\n  → *Availability, Reliability*\r\n\r\n---\r\n\r\n### US-03: User views streaks and progress\r\n\r\n- **But what if streak calculations become slow with large datasets?**  \r\n  → *Performance*\r\n\r\n- **But what if the streak logic changes (e.g., flexible schedules)?**  \r\n  → *Modifiability, Testability*\r\n\r\n---\r\n\r\n### US-04: User edits or deletes habits\r\n\r\n- **But what if deleting a habit causes inconsistent data (e.g., orphaned check-ins)?**  \r\n  → *Data Integrity, Security*\r\n\r\n- **But what if users accidentally delete important habits?**  \r\n  → *Usability*\r\n\r\n---\r\n\r\n### US-05: User invites an accountability partner\r\n\r\n- **But what if invitations are abused (spam or harassment)?**  \r\n  → *Security*\r\n\r\n- **But what if the partner system needs expansion (groups instead of pairs)?**  \r\n  → *Scalability, Modifiability*\r\n\r\n---\r\n\r\n### US-06: Partner views progress\r\n\r\n- **But what if unauthorized users try to access private habit data?**  \r\n  → *Security*\r\n\r\n- **But what if real-time updates are expected but not supported?**  \r\n  → *Usability, Availability*\r\n\r\n---\r\n\r\n### US-07: User receives reminders\r\n\r\n- **But what if notifications fail or are delayed?**  \r\n  → *Availability*\r\n\r\n- **But what if users want customizable notification settings?**  \r\n  → *Usability, Modifiability*\r\n\r\n---\r\n\r\n### US-08: Admin manages users\r\n\r\n- **But what if admin actions accidentally delete critical data?**  \r\n  → *Security, Reliability*\r\n\r\n- **But what if the number of users grows significantly?**  \r\n  → *Scalability*\r\n\r\n---\r\n\r\n## Summary of Key Quality Attributes\r\n\r\n- **Performance** → Fast habit tracking and streak calculations  \r\n- **Scalability** → Supporting many users and habits  \r\n- **Availability** → Reliable daily check-ins and access  \r\n- **Security** → Protecting user data and relationships  \r\n- **Modifiability** → Adapting habit logic and features  \r\n- **Testability** → Ensuring correctness of streak logic and APIs  \r\n- **Usability** → Simple, motivating user experience  \r\n- **Deployability** → Easy local setup and iteration.  Now please define the quality attribute scenarios for the “what if…” questions!\r\n\r\nA quality attribute scenario makes a vague requirement concrete and testable. It has six parts:\r\n\r\n| Part | Description | Example |\r\n|------|-------------|---------|\r\n| **Source** | Who or what triggers the scenario | 10,000 concurrent users |\r\n| **Stimulus** | What happens | Submit ticket purchase requests |\r\n| **Artifact** | What part of the system is affected | Booking service |\r\n| **Environment** | Under what conditions | Normal operation, peak load |\r\n| **Response** | What the system does | Processes all requests, no double-booking |\r\n| **Response Measure** | How we measure success | 99.9% of requests complete in < 2 seconds |\r\n\r\nPlease, write down each scenario and add the user-story id and the quality attribute to it! Now prioritize the Quality Attribute Scenarios!\r\n\r\nVote on which scenarios matter most. Use two criteria:\r\n- **Business importance**: How critical is this to the success of the product?\r\n- **Technical risk**: How hard is this to achieve? What's the risk of getting it wrong?\r\n\r\nRate each scenario on both dimensions (High / Medium / Low). Scenarios that are **High importance AND High risk** are your **architectural drivers**.\r\n\r\nPlease, create a table including the given scenario, its business importance, technical risk and a “why?”. Now, we are creating a decision matrix. First of all, we have to derive criteria from the quality attribute priorities. Please from criterion from each architectural driver! Also, we can add those scenarios that had HIGH business importance and MEDIUM technical risk together.\r\n\r\nForm the criteria in a table that includes two columns: criterion and “why it matters?”. Now, please assign weights to each criterion based on their importance considering the project work. Distribute 100 points across criteria based on the Quality Attribute Workshop results! Now I would like to find a suitable frontend framework for my project. Please, research at maximum 4 realistic options! Rate each option against each criterion on a scale of 1–5:\r\n\r\n| | 1 | 2 | 3 | 4 | 5 |\r\n|---|---|---|---|---|---|\r\n| **Meaning** | Poor | Below average | Adequate | Good | Excellent |. Multiply each score by the criterion weight, then sum for each option. Now I would like to find a suitable backend framework for my project. Please, research at maximum 4 realistic options! Rate each option against each criterion on a scale of 1–5:\r\n\r\n| | 1 | 2 | 3 | 4 | 5 |\r\n|---|---|---|---|---|---|\r\n| **Meaning** | Poor | Below average | Adequate | Good | Excellent |.  Multiply each score by the criterion weight, then sum for each option. Now I would like to find a suitable database for my project. Please, research at maximum 4 realistic options! Rate each option against each criterion on a scale of 1–5:\r\n\r\n| | 1 | 2 | 3 | 4 | 5 |\r\n|---|---|---|---|---|---|\r\n| **Meaning** | Poor | Below average | Adequate | Good | Excellent |. Multiply each score by the criterion weight, then sum for each option.  #createFile the plan as is into an untitled file (`untitled:plan-${camelCaseName}.prompt.md` without frontmatter) for further refinement."
+      },
+      "variableData": {
+        "variables": [
+          {
+            "kind": "tool",
+            "id": "copilot_createFile",
+            "name": "createFile",
+            "range": {
+              "start": 6980,
+              "endExclusive": 6991
+            },
+            "fullName": "Create File"
+          },
+          {
+            "id": "vscode.customizations.index",
+            "name": "prompt:customizationsIndex",
+            "value": "<skills>\nHere is a list of skills that contain domain specific knowledge on a variety of topics.\nEach skill comes with a description of the topic and a file path that contains the detailed instructions.\nWhen a user asks you to perform a task that falls within the domain of a skill, use the #tool:read/readFile tool to acquire the full instructions from the file URI.\n<skill>\n<name>get-search-view-results</name>\n<description>Get the current search results from the Search view in VS Code</description>\n<file>c:\\Users\\kayur\\.vscode\\extensions\\github.copilot-chat-0.42.3\\assets\\prompts\\skills\\get-search-view-results\\SKILL.md</file>\n</skill>\n<skill>\n<name>agent-customization</name>\n<description>**WORKFLOW SKILL** — Create, update, review, fix, or debug VS Code agent customization files (.instructions.md, .prompt.md, .agent.md, SKILL.md, copilot-instructions.md, AGENTS.md). USE FOR: saving coding preferences; troubleshooting why instructions/skills/agents are ignored or not invoked; configuring applyTo patterns; defining tool restrictions; creating custom agent modes or specialized workflows; packaging domain knowledge; fixing YAML frontmatter syntax. DO NOT USE FOR: general coding questions (use default agent); runtime debugging or error diagnosis; MCP server configuration (use MCP docs directly); VS Code extension development. INVOKES: file system tools (read/write customization files), ask-questions tool (interview user for requirements), subagents for codebase exploration. FOR SINGLE OPERATIONS: For quick YAML frontmatter fixes or creating a single file from a known pattern, edit the file directly — no skill needed.</description>\n<file>c:\\Users\\kayur\\.vscode\\extensions\\github.copilot-chat-0.42.3\\assets\\prompts\\skills\\agent-customization\\SKILL.md</file>\n</skill>\n</skills>\n\n\n<agents>\nHere is a list of agents that can be used when running a subagent.\nEach agent has optionally a description with the agent's purpose and expertise. When asked to run a subagent, choose the most appropriate agent from this list.\nUse the #tool:agent/runSubagent tool with the agent name to run the subagent.\n<agent>\n<name>Explore</name>\n<description>Fast read-only codebase exploration and Q&A subagent. Prefer over manually chaining multiple search and file-reading operations to avoid cluttering the main conversation. Safe to call in parallel. Specify thoroughness: quick, medium, or thorough.</description>\n<argumentHint>Describe WHAT you're looking for and desired thoroughness (quick/medium/thorough)</argumentHint>\n</agent>\n</agents>\n\n",
+            "kind": "promptText",
+            "modelDescription": "Chat customizations index",
+            "automaticallyAdded": true,
+            "toolReferences": [
+              {
+                "kind": "tool",
+                "id": "copilot_readFile",
+                "name": "Read File",
+                "range": {
+                  "start": 291,
+                  "endExclusive": 310
+                }
+              },
+              {
+                "kind": "tool",
+                "id": "runSubagent",
+                "icon": {
+                  "id": "organization"
+                },
+                "name": "Run Subagent",
+                "range": {
+                  "start": 2042,
+                  "endExclusive": 2065
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "mcpServersStarting",
+          "didStartServerIds": []
+        },
+        {
+          "kind": "progressTaskSerialized",
+          "content": {
+            "value": "Optimizing tool selection...",
+            "uris": {}
+          },
+          "progress": []
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Creating [](untitled:plan-habitForge.prompt.md)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "untitled:plan-habitForge.prompt.md": {
+                "$mid": 1,
+                "path": "plan-habitForge.prompt.md",
+                "scheme": "untitled"
+              }
+            }
+          },
+          "pastTenseMessage": {
+            "value": "Created [](untitled:plan-habitForge.prompt.md)",
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false,
+            "uris": {
+              "untitled:plan-habitForge.prompt.md": {
+                "$mid": 1,
+                "path": "plan-habitForge.prompt.md",
+                "scheme": "untitled"
+              }
+            }
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "toolCallId": "call_a12LlQIduIdnGhfVkJvApsc8",
+          "toolId": "copilot_createFile"
+        },
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "plan-habitForge.prompt.md",
+            "_sep": 1,
+            "external": "untitled:plan-habitForge.prompt.md",
+            "path": "plan-habitForge.prompt.md",
+            "scheme": "untitled"
+          },
+          "edits": [
+            [
+              {
+                "text": "# HabitForge — A Habit Tracker & Accountability Platform",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 2,
+                  "startColumn": 1,
+                  "endLineNumber": 2,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\nThis is a web-based application designed to help users build positive habits or break negative ones through daily tracking, streak visualization, and social accountability.",
+                "range": {
+                  "startLineNumber": 3,
+                  "startColumn": 1,
+                  "endLineNumber": 3,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 4,
+                  "startColumn": 1,
+                  "endLineNumber": 4,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 5,
+                  "startColumn": 1,
+                  "endLineNumber": 5,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 1,
+                  "endLineNumber": 6,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Core Capabilities",
+                "range": {
+                  "startLineNumber": 7,
+                  "startColumn": 1,
+                  "endLineNumber": 7,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 8,
+                  "startColumn": 1,
+                  "endLineNumber": 8,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\nHabitForge allows:",
+                "range": {
+                  "startLineNumber": 9,
+                  "startColumn": 1,
+                  "endLineNumber": 9,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 10,
+                  "startColumn": 1,
+                  "endLineNumber": 10,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Users** to create, track, and manage their habits (both building and breaking habits)  ",
+                "range": {
+                  "startLineNumber": 11,
+                  "startColumn": 1,
+                  "endLineNumber": 11,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Accountability Partners** to monitor each other's progress and provide motivation  ",
+                "range": {
+                  "startLineNumber": 12,
+                  "startColumn": 1,
+                  "endLineNumber": 12,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Administrators** to manage users, moderate content, and ensure platform integrity  ",
+                "range": {
+                  "startLineNumber": 13,
+                  "startColumn": 1,
+                  "endLineNumber": 13,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 14,
+                  "startColumn": 1,
+                  "endLineNumber": 14,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 15,
+                  "startColumn": 1,
+                  "endLineNumber": 15,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 16,
+                  "startColumn": 1,
+                  "endLineNumber": 16,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Key User Stories",
+                "range": {
+                  "startLineNumber": 17,
+                  "startColumn": 1,
+                  "endLineNumber": 17,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 18,
+                  "startColumn": 1,
+                  "endLineNumber": 18,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| ID | As a... | I want to... | So that... |",
+                "range": {
+                  "startLineNumber": 19,
+                  "startColumn": 1,
+                  "endLineNumber": 19,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|----|---------|-------------|------------|",
+                "range": {
+                  "startLineNumber": 20,
+                  "startColumn": 1,
+                  "endLineNumber": 20,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-01 | User | create and manage habits | I can track behaviors I want to improve |",
+                "range": {
+                  "startLineNumber": 21,
+                  "startColumn": 1,
+                  "endLineNumber": 21,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-02 | User | log daily check-ins | I can stay consistent and accountable |",
+                "range": {
+                  "startLineNumber": 22,
+                  "startColumn": 1,
+                  "endLineNumber": 22,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-03 | User | view my streaks and progress | I stay motivated by seeing results |",
+                "range": {
+                  "startLineNumber": 23,
+                  "startColumn": 1,
+                  "endLineNumber": 23,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-04 | User | edit or delete habits | I can adjust my goals over time |",
+                "range": {
+                  "startLineNumber": 24,
+                  "startColumn": 1,
+                  "endLineNumber": 24,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-05 | User | invite an accountability partner | I can stay committed with external support |",
+                "range": {
+                  "startLineNumber": 25,
+                  "startColumn": 1,
+                  "endLineNumber": 25,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-06 | Partner | view my partner’s progress | I can encourage them and keep them accountable |",
+                "range": {
+                  "startLineNumber": 26,
+                  "startColumn": 1,
+                  "endLineNumber": 26,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-07 | User | receive reminders or notifications | I don’t forget to log my habits |",
+                "range": {
+                  "startLineNumber": 27,
+                  "startColumn": 1,
+                  "endLineNumber": 27,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-08 | Admin | manage users and reported content | the platform remains safe and reliable |",
+                "range": {
+                  "startLineNumber": 28,
+                  "startColumn": 1,
+                  "endLineNumber": 28,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 29,
+                  "startColumn": 1,
+                  "endLineNumber": 29,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 30,
+                  "startColumn": 1,
+                  "endLineNumber": 30,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 31,
+                  "startColumn": 1,
+                  "endLineNumber": 31,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## “But what if…?” Questions & Quality Attributes",
+                "range": {
+                  "startLineNumber": 32,
+                  "startColumn": 1,
+                  "endLineNumber": 32,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 33,
+                  "startColumn": 1,
+                  "endLineNumber": 33,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-01: User creates and manages habits",
+                "range": {
+                  "startLineNumber": 34,
+                  "startColumn": 1,
+                  "endLineNumber": 34,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 35,
+                  "startColumn": 1,
+                  "endLineNumber": 35,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if a user creates hundreds of habits?**  ",
+                "range": {
+                  "startLineNumber": 36,
+                  "startColumn": 1,
+                  "endLineNumber": 36,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Performance, Scalability*",
+                "range": {
+                  "startLineNumber": 37,
+                  "startColumn": 1,
+                  "endLineNumber": 37,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 38,
+                  "startColumn": 1,
+                  "endLineNumber": 38,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if the system needs to support new habit types in the future?**  ",
+                "range": {
+                  "startLineNumber": 39,
+                  "startColumn": 1,
+                  "endLineNumber": 39,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Modifiability*",
+                "range": {
+                  "startLineNumber": 40,
+                  "startColumn": 1,
+                  "endLineNumber": 40,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 41,
+                  "startColumn": 1,
+                  "endLineNumber": 41,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 42,
+                  "startColumn": 1,
+                  "endLineNumber": 42,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 43,
+                  "startColumn": 1,
+                  "endLineNumber": 43,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-02: User logs daily check-ins",
+                "range": {
+                  "startLineNumber": 44,
+                  "startColumn": 1,
+                  "endLineNumber": 44,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 45,
+                  "startColumn": 1,
+                  "endLineNumber": 45,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if many users log check-ins at the same time (e.g., midnight)?**  ",
+                "range": {
+                  "startLineNumber": 46,
+                  "startColumn": 1,
+                  "endLineNumber": 46,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Scalability, Performance*",
+                "range": {
+                  "startLineNumber": 47,
+                  "startColumn": 1,
+                  "endLineNumber": 47,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 48,
+                  "startColumn": 1,
+                  "endLineNumber": 48,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if a check-in fails due to network issues?**  ",
+                "range": {
+                  "startLineNumber": 49,
+                  "startColumn": 1,
+                  "endLineNumber": 49,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Availability, Reliability*",
+                "range": {
+                  "startLineNumber": 50,
+                  "startColumn": 1,
+                  "endLineNumber": 50,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 51,
+                  "startColumn": 1,
+                  "endLineNumber": 51,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 52,
+                  "startColumn": 1,
+                  "endLineNumber": 52,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 53,
+                  "startColumn": 1,
+                  "endLineNumber": 53,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-03: User views streaks and progress",
+                "range": {
+                  "startLineNumber": 54,
+                  "startColumn": 1,
+                  "endLineNumber": 54,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 55,
+                  "startColumn": 1,
+                  "endLineNumber": 55,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if streak calculations become slow with large datasets?**  ",
+                "range": {
+                  "startLineNumber": 56,
+                  "startColumn": 1,
+                  "endLineNumber": 56,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Performance*",
+                "range": {
+                  "startLineNumber": 57,
+                  "startColumn": 1,
+                  "endLineNumber": 57,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 58,
+                  "startColumn": 1,
+                  "endLineNumber": 58,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if the streak logic changes (e.g., flexible schedules)?**  ",
+                "range": {
+                  "startLineNumber": 59,
+                  "startColumn": 1,
+                  "endLineNumber": 59,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Modifiability, Testability*",
+                "range": {
+                  "startLineNumber": 60,
+                  "startColumn": 1,
+                  "endLineNumber": 60,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 61,
+                  "startColumn": 1,
+                  "endLineNumber": 61,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 62,
+                  "startColumn": 1,
+                  "endLineNumber": 62,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 63,
+                  "startColumn": 1,
+                  "endLineNumber": 63,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-04: User edits or deletes habits",
+                "range": {
+                  "startLineNumber": 64,
+                  "startColumn": 1,
+                  "endLineNumber": 64,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 65,
+                  "startColumn": 1,
+                  "endLineNumber": 65,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if deleting a habit causes inconsistent data (e.g., orphaned check-ins)?**  ",
+                "range": {
+                  "startLineNumber": 66,
+                  "startColumn": 1,
+                  "endLineNumber": 66,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Data Integrity, Security*",
+                "range": {
+                  "startLineNumber": 67,
+                  "startColumn": 1,
+                  "endLineNumber": 67,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 68,
+                  "startColumn": 1,
+                  "endLineNumber": 68,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if users accidentally delete important habits?**  ",
+                "range": {
+                  "startLineNumber": 69,
+                  "startColumn": 1,
+                  "endLineNumber": 69,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Usability*",
+                "range": {
+                  "startLineNumber": 70,
+                  "startColumn": 1,
+                  "endLineNumber": 70,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 71,
+                  "startColumn": 1,
+                  "endLineNumber": 71,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 72,
+                  "startColumn": 1,
+                  "endLineNumber": 72,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 73,
+                  "startColumn": 1,
+                  "endLineNumber": 73,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-05: User invites an accountability partner",
+                "range": {
+                  "startLineNumber": 74,
+                  "startColumn": 1,
+                  "endLineNumber": 74,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 75,
+                  "startColumn": 1,
+                  "endLineNumber": 75,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if invitations are abused (spam or harassment)?**  ",
+                "range": {
+                  "startLineNumber": 76,
+                  "startColumn": 1,
+                  "endLineNumber": 76,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Security*",
+                "range": {
+                  "startLineNumber": 77,
+                  "startColumn": 1,
+                  "endLineNumber": 77,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 78,
+                  "startColumn": 1,
+                  "endLineNumber": 78,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if the partner system needs expansion (groups instead of pairs)?**  ",
+                "range": {
+                  "startLineNumber": 79,
+                  "startColumn": 1,
+                  "endLineNumber": 79,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Scalability, Modifiability*",
+                "range": {
+                  "startLineNumber": 80,
+                  "startColumn": 1,
+                  "endLineNumber": 80,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 81,
+                  "startColumn": 1,
+                  "endLineNumber": 81,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 82,
+                  "startColumn": 1,
+                  "endLineNumber": 82,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 83,
+                  "startColumn": 1,
+                  "endLineNumber": 83,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-06: Partner views progress",
+                "range": {
+                  "startLineNumber": 84,
+                  "startColumn": 1,
+                  "endLineNumber": 84,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 85,
+                  "startColumn": 1,
+                  "endLineNumber": 85,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if unauthorized users try to access private habit data?**  ",
+                "range": {
+                  "startLineNumber": 86,
+                  "startColumn": 1,
+                  "endLineNumber": 86,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Security*",
+                "range": {
+                  "startLineNumber": 87,
+                  "startColumn": 1,
+                  "endLineNumber": 87,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 88,
+                  "startColumn": 1,
+                  "endLineNumber": 88,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if real-time updates are expected but not supported?**  ",
+                "range": {
+                  "startLineNumber": 89,
+                  "startColumn": 1,
+                  "endLineNumber": 89,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Usability, Availability*",
+                "range": {
+                  "startLineNumber": 90,
+                  "startColumn": 1,
+                  "endLineNumber": 90,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 91,
+                  "startColumn": 1,
+                  "endLineNumber": 91,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 92,
+                  "startColumn": 1,
+                  "endLineNumber": 92,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 93,
+                  "startColumn": 1,
+                  "endLineNumber": 93,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-07: User receives reminders",
+                "range": {
+                  "startLineNumber": 94,
+                  "startColumn": 1,
+                  "endLineNumber": 94,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 95,
+                  "startColumn": 1,
+                  "endLineNumber": 95,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if notifications fail or are delayed?**  ",
+                "range": {
+                  "startLineNumber": 96,
+                  "startColumn": 1,
+                  "endLineNumber": 96,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Availability*",
+                "range": {
+                  "startLineNumber": 97,
+                  "startColumn": 1,
+                  "endLineNumber": 97,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 98,
+                  "startColumn": 1,
+                  "endLineNumber": 98,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if users want customizable notification settings?**  ",
+                "range": {
+                  "startLineNumber": 99,
+                  "startColumn": 1,
+                  "endLineNumber": 99,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Usability, Modifiability*",
+                "range": {
+                  "startLineNumber": 100,
+                  "startColumn": 1,
+                  "endLineNumber": 100,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 101,
+                  "startColumn": 1,
+                  "endLineNumber": 101,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 102,
+                  "startColumn": 1,
+                  "endLineNumber": 102,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 103,
+                  "startColumn": 1,
+                  "endLineNumber": 103,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-08: Admin manages users",
+                "range": {
+                  "startLineNumber": 104,
+                  "startColumn": 1,
+                  "endLineNumber": 104,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 105,
+                  "startColumn": 1,
+                  "endLineNumber": 105,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if admin actions accidentally delete critical data?**  ",
+                "range": {
+                  "startLineNumber": 106,
+                  "startColumn": 1,
+                  "endLineNumber": 106,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Security, Reliability*",
+                "range": {
+                  "startLineNumber": 107,
+                  "startColumn": 1,
+                  "endLineNumber": 107,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 108,
+                  "startColumn": 1,
+                  "endLineNumber": 108,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **But what if the number of users grows significantly?**  ",
+                "range": {
+                  "startLineNumber": 109,
+                  "startColumn": 1,
+                  "endLineNumber": 109,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  → *Scalability*",
+                "range": {
+                  "startLineNumber": 110,
+                  "startColumn": 1,
+                  "endLineNumber": 110,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 111,
+                  "startColumn": 1,
+                  "endLineNumber": 111,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 112,
+                  "startColumn": 1,
+                  "endLineNumber": 112,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 113,
+                  "startColumn": 1,
+                  "endLineNumber": 113,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Summary of Key Quality Attributes",
+                "range": {
+                  "startLineNumber": 114,
+                  "startColumn": 1,
+                  "endLineNumber": 114,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 115,
+                  "startColumn": 1,
+                  "endLineNumber": 115,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Performance** → Fast habit tracking and streak calculations  ",
+                "range": {
+                  "startLineNumber": 116,
+                  "startColumn": 1,
+                  "endLineNumber": 116,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Scalability** → Supporting many users and habits  ",
+                "range": {
+                  "startLineNumber": 117,
+                  "startColumn": 1,
+                  "endLineNumber": 117,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Availability** → Reliable daily check-ins and access  ",
+                "range": {
+                  "startLineNumber": 118,
+                  "startColumn": 1,
+                  "endLineNumber": 118,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Security** → Protecting user data and relationships  ",
+                "range": {
+                  "startLineNumber": 119,
+                  "startColumn": 1,
+                  "endLineNumber": 119,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Modifiability** → Adapting habit logic and features  ",
+                "range": {
+                  "startLineNumber": 120,
+                  "startColumn": 1,
+                  "endLineNumber": 120,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Testability** → Ensuring correctness of streak logic and APIs  ",
+                "range": {
+                  "startLineNumber": 121,
+                  "startColumn": 1,
+                  "endLineNumber": 121,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Usability** → Simple, motivating user experience  ",
+                "range": {
+                  "startLineNumber": 122,
+                  "startColumn": 1,
+                  "endLineNumber": 122,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n- **Deployability** → Easy local setup and iteration.",
+                "range": {
+                  "startLineNumber": 123,
+                  "startColumn": 1,
+                  "endLineNumber": 123,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 124,
+                  "startColumn": 1,
+                  "endLineNumber": 124,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 125,
+                  "startColumn": 1,
+                  "endLineNumber": 125,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 126,
+                  "startColumn": 1,
+                  "endLineNumber": 126,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Quality Attribute Scenarios",
+                "range": {
+                  "startLineNumber": 127,
+                  "startColumn": 1,
+                  "endLineNumber": 127,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 128,
+                  "startColumn": 1,
+                  "endLineNumber": 128,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-01: User creates and manages habits",
+                "range": {
+                  "startLineNumber": 129,
+                  "startColumn": 1,
+                  "endLineNumber": 129,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 130,
+                  "startColumn": 1,
+                  "endLineNumber": 130,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Part | Description |",
+                "range": {
+                  "startLineNumber": 131,
+                  "startColumn": 1,
+                  "endLineNumber": 131,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|------|-------------|",
+                "range": {
+                  "startLineNumber": 132,
+                  "startColumn": 1,
+                  "endLineNumber": 132,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Source** | A user with 100+ habits |",
+                "range": {
+                  "startLineNumber": 133,
+                  "startColumn": 1,
+                  "endLineNumber": 133,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Stimulus** | Creates a new habit |",
+                "range": {
+                  "startLineNumber": 134,
+                  "startColumn": 1,
+                  "endLineNumber": 134,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Artifact** | Habit management service |",
+                "range": {
+                  "startLineNumber": 135,
+                  "startColumn": 1,
+                  "endLineNumber": 135,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Environment** | Normal operation |",
+                "range": {
+                  "startLineNumber": 136,
+                  "startColumn": 1,
+                  "endLineNumber": 136,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response** | Habit is created successfully |",
+                "range": {
+                  "startLineNumber": 137,
+                  "startColumn": 1,
+                  "endLineNumber": 137,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response Measure** | Response time < 1 second |",
+                "range": {
+                  "startLineNumber": 138,
+                  "startColumn": 1,
+                  "endLineNumber": 138,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 139,
+                  "startColumn": 1,
+                  "endLineNumber": 139,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 140,
+                  "startColumn": 1,
+                  "endLineNumber": 140,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 141,
+                  "startColumn": 1,
+                  "endLineNumber": 141,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-02: User logs daily check-ins",
+                "range": {
+                  "startLineNumber": 142,
+                  "startColumn": 1,
+                  "endLineNumber": 142,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 143,
+                  "startColumn": 1,
+                  "endLineNumber": 143,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Part | Description |",
+                "range": {
+                  "startLineNumber": 144,
+                  "startColumn": 1,
+                  "endLineNumber": 144,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|------|-------------|",
+                "range": {
+                  "startLineNumber": 145,
+                  "startColumn": 1,
+                  "endLineNumber": 145,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Source** | 10,000 concurrent users |",
+                "range": {
+                  "startLineNumber": 146,
+                  "startColumn": 1,
+                  "endLineNumber": 146,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Stimulus** | Log check-ins at midnight |",
+                "range": {
+                  "startLineNumber": 147,
+                  "startColumn": 1,
+                  "endLineNumber": 147,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Artifact** | Check-in service |",
+                "range": {
+                  "startLineNumber": 148,
+                  "startColumn": 1,
+                  "endLineNumber": 148,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Environment** | Peak load |",
+                "range": {
+                  "startLineNumber": 149,
+                  "startColumn": 1,
+                  "endLineNumber": 149,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response** | All check-ins are processed |",
+                "range": {
+                  "startLineNumber": 150,
+                  "startColumn": 1,
+                  "endLineNumber": 150,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response Measure** | 99.9% processed in < 2 seconds |",
+                "range": {
+                  "startLineNumber": 151,
+                  "startColumn": 1,
+                  "endLineNumber": 151,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 152,
+                  "startColumn": 1,
+                  "endLineNumber": 152,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 153,
+                  "startColumn": 1,
+                  "endLineNumber": 153,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 154,
+                  "startColumn": 1,
+                  "endLineNumber": 154,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-03: User views streaks and progress",
+                "range": {
+                  "startLineNumber": 155,
+                  "startColumn": 1,
+                  "endLineNumber": 155,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 156,
+                  "startColumn": 1,
+                  "endLineNumber": 156,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Part | Description |",
+                "range": {
+                  "startLineNumber": 157,
+                  "startColumn": 1,
+                  "endLineNumber": 157,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|------|-------------|",
+                "range": {
+                  "startLineNumber": 158,
+                  "startColumn": 1,
+                  "endLineNumber": 158,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Source** | A user with 1,000+ check-ins |",
+                "range": {
+                  "startLineNumber": 159,
+                  "startColumn": 1,
+                  "endLineNumber": 159,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Stimulus** | Views streaks |",
+                "range": {
+                  "startLineNumber": 160,
+                  "startColumn": 1,
+                  "endLineNumber": 160,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Artifact** | Streak calculation service |",
+                "range": {
+                  "startLineNumber": 161,
+                  "startColumn": 1,
+                  "endLineNumber": 161,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Environment** | Normal operation |",
+                "range": {
+                  "startLineNumber": 162,
+                  "startColumn": 1,
+                  "endLineNumber": 162,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response** | Streaks are displayed correctly |",
+                "range": {
+                  "startLineNumber": 163,
+                  "startColumn": 1,
+                  "endLineNumber": 163,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response Measure** | Response time < 2 seconds |",
+                "range": {
+                  "startLineNumber": 164,
+                  "startColumn": 1,
+                  "endLineNumber": 164,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 165,
+                  "startColumn": 1,
+                  "endLineNumber": 165,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 166,
+                  "startColumn": 1,
+                  "endLineNumber": 166,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 167,
+                  "startColumn": 1,
+                  "endLineNumber": 167,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-04: User edits or deletes habits",
+                "range": {
+                  "startLineNumber": 168,
+                  "startColumn": 1,
+                  "endLineNumber": 168,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 169,
+                  "startColumn": 1,
+                  "endLineNumber": 169,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Part | Description |",
+                "range": {
+                  "startLineNumber": 170,
+                  "startColumn": 1,
+                  "endLineNumber": 170,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|------|-------------|",
+                "range": {
+                  "startLineNumber": 171,
+                  "startColumn": 1,
+                  "endLineNumber": 171,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Source** | A user |",
+                "range": {
+                  "startLineNumber": 172,
+                  "startColumn": 1,
+                  "endLineNumber": 172,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Stimulus** | Deletes a habit |",
+                "range": {
+                  "startLineNumber": 173,
+                  "startColumn": 1,
+                  "endLineNumber": 173,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Artifact** | Habit management service |",
+                "range": {
+                  "startLineNumber": 174,
+                  "startColumn": 1,
+                  "endLineNumber": 174,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Environment** | Normal operation |",
+                "range": {
+                  "startLineNumber": 175,
+                  "startColumn": 1,
+                  "endLineNumber": 175,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response** | Habit is deleted without orphaned data |",
+                "range": {
+                  "startLineNumber": 176,
+                  "startColumn": 1,
+                  "endLineNumber": 176,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response Measure** | Data integrity maintained |",
+                "range": {
+                  "startLineNumber": 177,
+                  "startColumn": 1,
+                  "endLineNumber": 177,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 178,
+                  "startColumn": 1,
+                  "endLineNumber": 178,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 179,
+                  "startColumn": 1,
+                  "endLineNumber": 179,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 180,
+                  "startColumn": 1,
+                  "endLineNumber": 180,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-05: User invites an accountability partner",
+                "range": {
+                  "startLineNumber": 181,
+                  "startColumn": 1,
+                  "endLineNumber": 181,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 182,
+                  "startColumn": 1,
+                  "endLineNumber": 182,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Part | Description |",
+                "range": {
+                  "startLineNumber": 183,
+                  "startColumn": 1,
+                  "endLineNumber": 183,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|------|-------------|",
+                "range": {
+                  "startLineNumber": 184,
+                  "startColumn": 1,
+                  "endLineNumber": 184,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Source** | A user |",
+                "range": {
+                  "startLineNumber": 185,
+                  "startColumn": 1,
+                  "endLineNumber": 185,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Stimulus** | Sends multiple invitations |",
+                "range": {
+                  "startLineNumber": 186,
+                  "startColumn": 1,
+                  "endLineNumber": 186,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Artifact** | Invitation service |",
+                "range": {
+                  "startLineNumber": 187,
+                  "startColumn": 1,
+                  "endLineNumber": 187,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Environment** | Normal operation |",
+                "range": {
+                  "startLineNumber": 188,
+                  "startColumn": 1,
+                  "endLineNumber": 188,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response** | Invitations are sent securely |",
+                "range": {
+                  "startLineNumber": 189,
+                  "startColumn": 1,
+                  "endLineNumber": 189,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response Measure** | No spam or abuse detected |",
+                "range": {
+                  "startLineNumber": 190,
+                  "startColumn": 1,
+                  "endLineNumber": 190,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 191,
+                  "startColumn": 1,
+                  "endLineNumber": 191,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 192,
+                  "startColumn": 1,
+                  "endLineNumber": 192,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 193,
+                  "startColumn": 1,
+                  "endLineNumber": 193,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-06: Partner views progress",
+                "range": {
+                  "startLineNumber": 194,
+                  "startColumn": 1,
+                  "endLineNumber": 194,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 195,
+                  "startColumn": 1,
+                  "endLineNumber": 195,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Part | Description |",
+                "range": {
+                  "startLineNumber": 196,
+                  "startColumn": 1,
+                  "endLineNumber": 196,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|------|-------------|",
+                "range": {
+                  "startLineNumber": 197,
+                  "startColumn": 1,
+                  "endLineNumber": 197,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Source** | A partner |",
+                "range": {
+                  "startLineNumber": 198,
+                  "startColumn": 1,
+                  "endLineNumber": 198,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Stimulus** | Views user progress |",
+                "range": {
+                  "startLineNumber": 199,
+                  "startColumn": 1,
+                  "endLineNumber": 199,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Artifact** | Progress viewing service |",
+                "range": {
+                  "startLineNumber": 200,
+                  "startColumn": 1,
+                  "endLineNumber": 200,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Environment** | Normal operation |",
+                "range": {
+                  "startLineNumber": 201,
+                  "startColumn": 1,
+                  "endLineNumber": 201,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response** | Progress is displayed correctly |",
+                "range": {
+                  "startLineNumber": 202,
+                  "startColumn": 1,
+                  "endLineNumber": 202,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response Measure** | Response time < 1 second |",
+                "range": {
+                  "startLineNumber": 203,
+                  "startColumn": 1,
+                  "endLineNumber": 203,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 204,
+                  "startColumn": 1,
+                  "endLineNumber": 204,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 205,
+                  "startColumn": 1,
+                  "endLineNumber": 205,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 206,
+                  "startColumn": 1,
+                  "endLineNumber": 206,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-07: User receives reminders",
+                "range": {
+                  "startLineNumber": 207,
+                  "startColumn": 1,
+                  "endLineNumber": 207,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 208,
+                  "startColumn": 1,
+                  "endLineNumber": 208,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Part | Description |",
+                "range": {
+                  "startLineNumber": 209,
+                  "startColumn": 1,
+                  "endLineNumber": 209,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|------|-------------|",
+                "range": {
+                  "startLineNumber": 210,
+                  "startColumn": 1,
+                  "endLineNumber": 210,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Source** | Notification system |",
+                "range": {
+                  "startLineNumber": 211,
+                  "startColumn": 1,
+                  "endLineNumber": 211,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Stimulus** | Sends reminders |",
+                "range": {
+                  "startLineNumber": 212,
+                  "startColumn": 1,
+                  "endLineNumber": 212,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Artifact** | Notification service |",
+                "range": {
+                  "startLineNumber": 213,
+                  "startColumn": 1,
+                  "endLineNumber": 213,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Environment** | Normal operation |",
+                "range": {
+                  "startLineNumber": 214,
+                  "startColumn": 1,
+                  "endLineNumber": 214,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response** | Reminders are delivered on time |",
+                "range": {
+                  "startLineNumber": 215,
+                  "startColumn": 1,
+                  "endLineNumber": 215,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response Measure** | 99% delivered within 1 minute |",
+                "range": {
+                  "startLineNumber": 216,
+                  "startColumn": 1,
+                  "endLineNumber": 216,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 217,
+                  "startColumn": 1,
+                  "endLineNumber": 217,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 218,
+                  "startColumn": 1,
+                  "endLineNumber": 218,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 219,
+                  "startColumn": 1,
+                  "endLineNumber": 219,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n### US-08: Admin manages users",
+                "range": {
+                  "startLineNumber": 220,
+                  "startColumn": 1,
+                  "endLineNumber": 220,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 221,
+                  "startColumn": 1,
+                  "endLineNumber": 221,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Part | Description |",
+                "range": {
+                  "startLineNumber": 222,
+                  "startColumn": 1,
+                  "endLineNumber": 222,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|------|-------------|",
+                "range": {
+                  "startLineNumber": 223,
+                  "startColumn": 1,
+                  "endLineNumber": 223,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Source** | An admin |",
+                "range": {
+                  "startLineNumber": 224,
+                  "startColumn": 1,
+                  "endLineNumber": 224,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Stimulus** | Deletes a user |",
+                "range": {
+                  "startLineNumber": 225,
+                  "startColumn": 1,
+                  "endLineNumber": 225,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Artifact** | User management service |",
+                "range": {
+                  "startLineNumber": 226,
+                  "startColumn": 1,
+                  "endLineNumber": 226,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Environment** | Normal operation |",
+                "range": {
+                  "startLineNumber": 227,
+                  "startColumn": 1,
+                  "endLineNumber": 227,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response** | User is deleted securely |",
+                "range": {
+                  "startLineNumber": 228,
+                  "startColumn": 1,
+                  "endLineNumber": 228,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| **Response Measure** | No critical data lost |",
+                "range": {
+                  "startLineNumber": 229,
+                  "startColumn": 1,
+                  "endLineNumber": 229,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 230,
+                  "startColumn": 1,
+                  "endLineNumber": 230,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 231,
+                  "startColumn": 1,
+                  "endLineNumber": 231,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 232,
+                  "startColumn": 1,
+                  "endLineNumber": 232,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Prioritization of Scenarios",
+                "range": {
+                  "startLineNumber": 233,
+                  "startColumn": 1,
+                  "endLineNumber": 233,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 234,
+                  "startColumn": 1,
+                  "endLineNumber": 234,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Scenario | Business Importance | Technical Risk | Why? |",
+                "range": {
+                  "startLineNumber": 235,
+                  "startColumn": 1,
+                  "endLineNumber": 235,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|----------|----------------------|----------------|------|",
+                "range": {
+                  "startLineNumber": 236,
+                  "startColumn": 1,
+                  "endLineNumber": 236,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-02 | High | High | Critical for user engagement and technically challenging |",
+                "range": {
+                  "startLineNumber": 237,
+                  "startColumn": 1,
+                  "endLineNumber": 237,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-03 | High | High | Key motivator for users, complex logic |",
+                "range": {
+                  "startLineNumber": 238,
+                  "startColumn": 1,
+                  "endLineNumber": 238,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-01 | High | Medium | Core functionality, moderate complexity |",
+                "range": {
+                  "startLineNumber": 239,
+                  "startColumn": 1,
+                  "endLineNumber": 239,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-07 | High | Medium | Essential for habit tracking, manageable risk |",
+                "range": {
+                  "startLineNumber": 240,
+                  "startColumn": 1,
+                  "endLineNumber": 240,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-04 | Medium | High | Important for data integrity, technically challenging |",
+                "range": {
+                  "startLineNumber": 241,
+                  "startColumn": 1,
+                  "endLineNumber": 241,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-08 | Medium | Medium | Necessary for platform integrity, moderate complexity |",
+                "range": {
+                  "startLineNumber": 242,
+                  "startColumn": 1,
+                  "endLineNumber": 242,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-05 | Low | Medium | Nice-to-have, manageable risk |",
+                "range": {
+                  "startLineNumber": 243,
+                  "startColumn": 1,
+                  "endLineNumber": 243,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| US-06 | Low | Low | Low priority, simple implementation |",
+                "range": {
+                  "startLineNumber": 244,
+                  "startColumn": 1,
+                  "endLineNumber": 244,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 245,
+                  "startColumn": 1,
+                  "endLineNumber": 245,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 246,
+                  "startColumn": 1,
+                  "endLineNumber": 246,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 247,
+                  "startColumn": 1,
+                  "endLineNumber": 247,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Decision Matrix Criteria",
+                "range": {
+                  "startLineNumber": 248,
+                  "startColumn": 1,
+                  "endLineNumber": 248,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 249,
+                  "startColumn": 1,
+                  "endLineNumber": 249,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Criterion | Why it matters? |",
+                "range": {
+                  "startLineNumber": 250,
+                  "startColumn": 1,
+                  "endLineNumber": 250,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|-----------|-----------------|",
+                "range": {
+                  "startLineNumber": 251,
+                  "startColumn": 1,
+                  "endLineNumber": 251,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Performance | Ensures fast and responsive user experience |",
+                "range": {
+                  "startLineNumber": 252,
+                  "startColumn": 1,
+                  "endLineNumber": 252,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Scalability | Supports growth in users and data |",
+                "range": {
+                  "startLineNumber": 253,
+                  "startColumn": 1,
+                  "endLineNumber": 253,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Availability | Guarantees reliable access and operations |",
+                "range": {
+                  "startLineNumber": 254,
+                  "startColumn": 1,
+                  "endLineNumber": 254,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Security | Protects user data and prevents abuse |",
+                "range": {
+                  "startLineNumber": 255,
+                  "startColumn": 1,
+                  "endLineNumber": 255,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Modifiability | Adapts to future requirements |",
+                "range": {
+                  "startLineNumber": 256,
+                  "startColumn": 1,
+                  "endLineNumber": 256,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 257,
+                  "startColumn": 1,
+                  "endLineNumber": 257,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 258,
+                  "startColumn": 1,
+                  "endLineNumber": 258,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 259,
+                  "startColumn": 1,
+                  "endLineNumber": 259,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Criterion Weights",
+                "range": {
+                  "startLineNumber": 260,
+                  "startColumn": 1,
+                  "endLineNumber": 260,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 261,
+                  "startColumn": 1,
+                  "endLineNumber": 261,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Criterion | Weight |",
+                "range": {
+                  "startLineNumber": 262,
+                  "startColumn": 1,
+                  "endLineNumber": 262,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|-----------|-------|",
+                "range": {
+                  "startLineNumber": 263,
+                  "startColumn": 1,
+                  "endLineNumber": 263,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Performance | 30 |",
+                "range": {
+                  "startLineNumber": 264,
+                  "startColumn": 1,
+                  "endLineNumber": 264,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Scalability | 25 |",
+                "range": {
+                  "startLineNumber": 265,
+                  "startColumn": 1,
+                  "endLineNumber": 265,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Availability | 20 |",
+                "range": {
+                  "startLineNumber": 266,
+                  "startColumn": 1,
+                  "endLineNumber": 266,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Security | 15 |",
+                "range": {
+                  "startLineNumber": 267,
+                  "startColumn": 1,
+                  "endLineNumber": 267,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Modifiability | 10 |",
+                "range": {
+                  "startLineNumber": 268,
+                  "startColumn": 1,
+                  "endLineNumber": 268,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 269,
+                  "startColumn": 1,
+                  "endLineNumber": 269,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 270,
+                  "startColumn": 1,
+                  "endLineNumber": 270,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 271,
+                  "startColumn": 1,
+                  "endLineNumber": 271,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Frontend Framework Options",
+                "range": {
+                  "startLineNumber": 272,
+                  "startColumn": 1,
+                  "endLineNumber": 272,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 273,
+                  "startColumn": 1,
+                  "endLineNumber": 273,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Framework | Performance | Scalability | Availability | Security | Modifiability | Total |",
+                "range": {
+                  "startLineNumber": 274,
+                  "startColumn": 1,
+                  "endLineNumber": 274,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|-----------|-------------|-------------|--------------|----------|---------------|-------|",
+                "range": {
+                  "startLineNumber": 275,
+                  "startColumn": 1,
+                  "endLineNumber": 275,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| React | 5 | 5 | 4 | 4 | 5 | 4.75 |",
+                "range": {
+                  "startLineNumber": 276,
+                  "startColumn": 1,
+                  "endLineNumber": 276,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Angular | 4 | 4 | 4 | 5 | 4 | 4.25 |",
+                "range": {
+                  "startLineNumber": 277,
+                  "startColumn": 1,
+                  "endLineNumber": 277,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Vue.js | 5 | 4 | 4 | 4 | 5 | 4.5 |",
+                "range": {
+                  "startLineNumber": 278,
+                  "startColumn": 1,
+                  "endLineNumber": 278,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Svelte | 5 | 4 | 3 | 4 | 5 | 4.3 |",
+                "range": {
+                  "startLineNumber": 279,
+                  "startColumn": 1,
+                  "endLineNumber": 279,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 280,
+                  "startColumn": 1,
+                  "endLineNumber": 280,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 281,
+                  "startColumn": 1,
+                  "endLineNumber": 281,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 282,
+                  "startColumn": 1,
+                  "endLineNumber": 282,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Backend Framework Options",
+                "range": {
+                  "startLineNumber": 283,
+                  "startColumn": 1,
+                  "endLineNumber": 283,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 284,
+                  "startColumn": 1,
+                  "endLineNumber": 284,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Framework | Performance | Scalability | Availability | Security | Modifiability | Total |",
+                "range": {
+                  "startLineNumber": 285,
+                  "startColumn": 1,
+                  "endLineNumber": 285,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|-----------|-------------|-------------|--------------|----------|---------------|-------|",
+                "range": {
+                  "startLineNumber": 286,
+                  "startColumn": 1,
+                  "endLineNumber": 286,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Node.js | 5 | 5 | 4 | 4 | 5 | 4.75 |",
+                "range": {
+                  "startLineNumber": 287,
+                  "startColumn": 1,
+                  "endLineNumber": 287,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Django | 4 | 4 | 5 | 5 | 4 | 4.5 |",
+                "range": {
+                  "startLineNumber": 288,
+                  "startColumn": 1,
+                  "endLineNumber": 288,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Spring Boot | 5 | 5 | 5 | 5 | 4 | 4.8 |",
+                "range": {
+                  "startLineNumber": 289,
+                  "startColumn": 1,
+                  "endLineNumber": 289,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Ruby on Rails | 4 | 4 | 4 | 4 | 4 | 4.0 |",
+                "range": {
+                  "startLineNumber": 290,
+                  "startColumn": 1,
+                  "endLineNumber": 290,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 291,
+                  "startColumn": 1,
+                  "endLineNumber": 291,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n---",
+                "range": {
+                  "startLineNumber": 292,
+                  "startColumn": 1,
+                  "endLineNumber": 292,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 293,
+                  "startColumn": 1,
+                  "endLineNumber": 293,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n## Database Options",
+                "range": {
+                  "startLineNumber": 294,
+                  "startColumn": 1,
+                  "endLineNumber": 294,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 295,
+                  "startColumn": 1,
+                  "endLineNumber": 295,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Database | Performance | Scalability | Availability | Security | Modifiability | Total |",
+                "range": {
+                  "startLineNumber": 296,
+                  "startColumn": 1,
+                  "endLineNumber": 296,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n|----------|-------------|-------------|--------------|----------|---------------|-------|",
+                "range": {
+                  "startLineNumber": 297,
+                  "startColumn": 1,
+                  "endLineNumber": 297,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| PostgreSQL | 5 | 5 | 5 | 5 | 5 | 5.0 |",
+                "range": {
+                  "startLineNumber": 298,
+                  "startColumn": 1,
+                  "endLineNumber": 298,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| MySQL | 4 | 4 | 4 | 4 | 4 | 4.0 |",
+                "range": {
+                  "startLineNumber": 299,
+                  "startColumn": 1,
+                  "endLineNumber": 299,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| MongoDB | 5 | 5 | 4 | 4 | 5 | 4.6 |",
+                "range": {
+                  "startLineNumber": 300,
+                  "startColumn": 1,
+                  "endLineNumber": 300,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n| Firebase | 4 | 4 | 5 | 4 | 4 | 4.2 |",
+                "range": {
+                  "startLineNumber": 301,
+                  "startColumn": 1,
+                  "endLineNumber": 301,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n",
+                "range": {
+                  "startLineNumber": 302,
+                  "startColumn": 1,
+                  "endLineNumber": 302,
+                  "endColumn": 1
+                }
+              }
+            ],
+            []
+          ],
+          "done": true
+        },
+        {
+          "value": "The plan has been successfully created and saved as `untitled:plan-habitForge.prompt.md`. Let me know if you need further refinements or additional tasks!",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/c:/Users/kayur/OneDrive/Desktop/Software_Architectures/",
+            "scheme": "file"
+          }
+        }
+      ],
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.42.3",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editsAgent",
+        "description": "Edit files in your workspace in agent mode",
+        "when": "config.chat.agent.enabled",
+        "metadata": {
+          "themeIcon": {
+            "id": "tools"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "agent",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "panel"
+        ],
+        "modes": [
+          "agent"
+        ],
+        "slashCommands": [
+          {
+            "name": "compact",
+            "description": "Free up context by compacting the conversation history. Optionally include extra instructions for compaction."
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works"
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "create_tests",
+                "description": "The user wants to generate unit tests.",
+                "examples": [
+                  "Generate tests for my selection using pytest."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "sampleRequest": "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+          },
+          {
+            "name": "new",
+            "description": "Scaffold code for a new file or project in a workspace",
+            "sampleRequest": "Create a RESTful API server using typescript",
+            "isSticky": true,
+            "disambiguation": [
+              {
+                "category": "create_new_workspace_or_extension",
+                "description": "The user wants to create a complete Visual Studio Code workspace from scratch, such as a new application or a Visual Studio Code extension. Use this category only if the question relates to generating or creating new workspaces in Visual Studio Code. Do not use this category for updating existing code or generating sample code snippets",
+                "examples": [
+                  "Scaffold a Node server.",
+                  "Create a sample project which uses the fileSystemProvider API.",
+                  "react application"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "newNotebook",
+            "description": "Create a new Jupyter Notebook",
+            "sampleRequest": "How do I create a notebook to load data from a csv file?",
+            "disambiguation": [
+              {
+                "category": "create_jupyter_notebook",
+                "description": "The user wants to create a new Jupyter notebook in Visual Studio Code.",
+                "examples": [
+                  "Create a notebook to analyze this CSV file."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "setupTests",
+            "description": "Set up tests in your project (Experimental)",
+            "sampleRequest": "add playwright tests to my project",
+            "when": "config.github.copilot.chat.setupTests.enabled",
+            "disambiguation": [
+              {
+                "category": "set_up_tests",
+                "description": "The user wants to configure project test setup, framework, or test runner. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Set up tests for this project."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": []
+      },
+      "timestamp": 1777451892219,
+      "modelId": "copilot/gpt-4o",
+      "modeInfo": {
+        "kind": "agent",
+        "isBuiltin": true,
+        "modeId": "agent",
+        "modeName": "agent",
+        "permissionLevel": "default"
+      },
+      "responseId": "response_a8ba83d4-4612-41b4-b223-c6813677f40a",
+      "result": {
+        "timings": {
+          "firstProgress": 5655,
+          "totalElapsed": 45052
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "renderedUserMessage": [
+            {
+              "type": 1,
+              "text": "<toolReferences>\nThe user attached the following tools to this message. The userRequest may refer to them using the tool name with \"#\". These tools are likely relevant to the user's query:\n- create_file\n</toolReferences>\n<context>\nThe current date is April 29, 2026.\nTerminals:\nTerminal: powershell\n\n</context>\n<reminderInstructions>\nYou are an agent - you must keep going until the user's query is completely resolved, before ending your turn and yielding back to the user. ONLY terminate your turn when you are sure that the problem is solved, or you absolutely cannot continue.\nYou take action when possible- the user is expecting YOU to take action and go to work for them. Don't ask unnecessary questions about the details if you can simply DO something useful instead.\nWhen using the insert_edit_into_file tool, avoid repeating existing code, instead use a line comment with \\`...existing code...\\` to represent regions of unchanged code.\n\n</reminderInstructions>\n<userRequest>\n# HabitForge — A Habit Tracker & Accountability Platform\r\n\r\nThis is a web-based application designed to help users build positive habits or break negative ones through daily tracking, streak visualization, and social accountability.\r\n\r\n---\r\n\r\n## Core Capabilities\r\n\r\nHabitForge allows:\r\n\r\n- **Users** to create, track, and manage their habits (both building and breaking habits)  \r\n- **Accountability Partners** to monitor each other's progress and provide motivation  \r\n- **Administrators** to manage users, moderate content, and ensure platform integrity  \r\n\r\n---\r\n\r\n## Key User Stories\r\n\r\n| ID | As a... | I want to... | So that... |\r\n|----|---------|-------------|------------|\r\n| US-01 | User | create and manage habits | I can track behaviors I want to improve |\r\n| US-02 | User | log daily check-ins | I can stay consistent and accountable |\r\n| US-03 | User | view my streaks and progress | I stay motivated by seeing results |\r\n| US-04 | User | edit or delete habits | I can adjust my goals over time |\r\n| US-05 | User | invite an accountability partner | I can stay committed with external support |\r\n| US-06 | Partner | view my partner’s progress | I can encourage them and keep them accountable |\r\n| US-07 | User | receive reminders or notifications | I don’t forget to log my habits |\r\n| US-08 | Admin | manage users and reported content | the platform remains safe and reliable |\r\n\r\n---\r\n\r\n## “But what if…?” Questions & Quality Attributes\r\n\r\n### US-01: User creates and manages habits\r\n\r\n- **But what if a user creates hundreds of habits?**  \r\n  → *Performance, Scalability*\r\n\r\n- **But what if the system needs to support new habit types in the future?**  \r\n  → *Modifiability*\r\n\r\n---\r\n\r\n### US-02: User logs daily check-ins\r\n\r\n- **But what if many users log check-ins at the same time (e.g., midnight)?**  \r\n  → *Scalability, Performance*\r\n\r\n- **But what if a check-in fails due to network issues?**  \r\n  → *Availability, Reliability*\r\n\r\n---\r\n\r\n### US-03: User views streaks and progress\r\n\r\n- **But what if streak calculations become slow with large datasets?**  \r\n  → *Performance*\r\n\r\n- **But what if the streak logic changes (e.g., flexible schedules)?**  \r\n  → *Modifiability, Testability*\r\n\r\n---\r\n\r\n### US-04: User edits or deletes habits\r\n\r\n- **But what if deleting a habit causes inconsistent data (e.g., orphaned check-ins)?**  \r\n  → *Data Integrity, Security*\r\n\r\n- **But what if users accidentally delete important habits?**  \r\n  → *Usability*\r\n\r\n---\r\n\r\n### US-05: User invites an accountability partner\r\n\r\n- **But what if invitations are abused (spam or harassment)?**  \r\n  → *Security*\r\n\r\n- **But what if the partner system needs expansion (groups instead of pairs)?**  \r\n  → *Scalability, Modifiability*\r\n\r\n---\r\n\r\n### US-06: Partner views progress\r\n\r\n- **But what if unauthorized users try to access private habit data?**  \r\n  → *Security*\r\n\r\n- **But what if real-time updates are expected but not supported?**  \r\n  → *Usability, Availability*\r\n\r\n---\r\n\r\n### US-07: User receives reminders\r\n\r\n- **But what if notifications fail or are delayed?**  \r\n  → *Availability*\r\n\r\n- **But what if users want customizable notification settings?**  \r\n  → *Usability, Modifiability*\r\n\r\n---\r\n\r\n### US-08: Admin manages users\r\n\r\n- **But what if admin actions accidentally delete critical data?**  \r\n  → *Security, Reliability*\r\n\r\n- **But what if the number of users grows significantly?**  \r\n  → *Scalability*\r\n\r\n---\r\n\r\n## Summary of Key Quality Attributes\r\n\r\n- **Performance** → Fast habit tracking and streak calculations  \r\n- **Scalability** → Supporting many users and habits  \r\n- **Availability** → Reliable daily check-ins and access  \r\n- **Security** → Protecting user data and relationships  \r\n- **Modifiability** → Adapting habit logic and features  \r\n- **Testability** → Ensuring correctness of streak logic and APIs  \r\n- **Usability** → Simple, motivating user experience  \r\n- **Deployability** → Easy local setup and iteration.  Now please define the quality attribute scenarios for the “what if…” questions!\r\n\r\nA quality attribute scenario makes a vague requirement concrete and testable. It has six parts:\r\n\r\n| Part | Description | Example |\r\n|------|-------------|---------|\r\n| **Source** | Who or what triggers the scenario | 10,000 concurrent users |\r\n| **Stimulus** | What happens | Submit ticket purchase requests |\r\n| **Artifact** | What part of the system is affected | Booking service |\r\n| **Environment** | Under what conditions | Normal operation, peak load |\r\n| **Response** | What the system does | Processes all requests, no double-booking |\r\n| **Response Measure** | How we measure success | 99.9% of requests complete in < 2 seconds |\r\n\r\nPlease, write down each scenario and add the user-story id and the quality attribute to it! Now prioritize the Quality Attribute Scenarios!\r\n\r\nVote on which scenarios matter most. Use two criteria:\r\n- **Business importance**: How critical is this to the success of the product?\r\n- **Technical risk**: How hard is this to achieve? What's the risk of getting it wrong?\r\n\r\nRate each scenario on both dimensions (High / Medium / Low). Scenarios that are **High importance AND High risk** are your **architectural drivers**.\r\n\r\nPlease, create a table including the given scenario, its business importance, technical risk and a “why?”. Now, we are creating a decision matrix. First of all, we have to derive criteria from the quality attribute priorities. Please from criterion from each architectural driver! Also, we can add those scenarios that had HIGH business importance and MEDIUM technical risk together.\r\n\r\nForm the criteria in a table that includes two columns: criterion and “why it matters?”. Now, please assign weights to each criterion based on their importance considering the project work. Distribute 100 points across criteria based on the Quality Attribute Workshop results! Now I would like to find a suitable frontend framework for my project. Please, research at maximum 4 realistic options! Rate each option against each criterion on a scale of 1–5:\r\n\r\n| | 1 | 2 | 3 | 4 | 5 |\r\n|---|---|---|---|---|---|\r\n| **Meaning** | Poor | Below average | Adequate | Good | Excellent |. Multiply each score by the criterion weight, then sum for each option. Now I would like to find a suitable backend framework for my project. Please, research at maximum 4 realistic options! Rate each option against each criterion on a scale of 1–5:\r\n\r\n| | 1 | 2 | 3 | 4 | 5 |\r\n|---|---|---|---|---|---|\r\n| **Meaning** | Poor | Below average | Adequate | Good | Excellent |.  Multiply each score by the criterion weight, then sum for each option. Now I would like to find a suitable database for my project. Please, research at maximum 4 realistic options! Rate each option against each criterion on a scale of 1–5:\r\n\r\n| | 1 | 2 | 3 | 4 | 5 |\r\n|---|---|---|---|---|---|\r\n| **Meaning** | Poor | Below average | Adequate | Good | Excellent |. Multiply each score by the criterion weight, then sum for each option.  'create_file' the plan as is into an untitled file (`untitled:plan-${camelCaseName}.prompt.md` without frontmatter) for further refinement.\n</userRequest>\n"
+            },
+            {
+              "type": 3,
+              "cacheType": "ephemeral"
+            }
+          ],
+          "renderedGlobalContext": [
+            {
+              "type": 1,
+              "text": "<environment_info>\nThe user's current OS is: Windows\n</environment_info>\n<workspace_info>\nI am working in a workspace with the following folders:\n- c:\\Users\\kayur\\OneDrive\\Desktop\\Software_Architectures \nI am working in a workspace that has the following structure:\n```\n\n```\nThis is the state of the context at this point in the conversation. The view of the workspace structure may be truncated. You can use tools to collect more context if needed.\n</workspace_info>\n<userMemory>\nNo user preferences or notes saved yet. Use the memory tool to store persistent notes under /memories/.\n</userMemory>\n<sessionMemory>\nSession memory (/memories/session/) is empty. No session notes have been created yet.\n</sessionMemory>\n<repoMemory>\nRepository memory (/memories/repo/) is empty. No workspace-scoped notes have been created yet.\n</repoMemory>\n"
+            },
+            {
+              "type": 3,
+              "cacheType": "ephemeral"
+            }
+          ],
+          "cacheKey": "file:///c%3A/Users/kayur/OneDrive/Desktop/Software_Architectures",
+          "toolCallRounds": [
+            {
+              "response": "",
+              "toolCalls": [
+                {
+                  "name": "create_file",
+                  "arguments": "{\"filePath\":\"untitled:plan-habitForge.prompt.md\",\"content\":\"# HabitForge — A Habit Tracker & Accountability Platform\\n\\nThis is a web-based application designed to help users build positive habits or break negative ones through daily tracking, streak visualization, and social accountability.\\n\\n---\\n\\n## Core Capabilities\\n\\nHabitForge allows:\\n\\n- **Users** to create, track, and manage their habits (both building and breaking habits)  \\n- **Accountability Partners** to monitor each other's progress and provide motivation  \\n- **Administrators** to manage users, moderate content, and ensure platform integrity  \\n\\n---\\n\\n## Key User Stories\\n\\n| ID | As a... | I want to... | So that... |\\n|----|---------|-------------|------------|\\n| US-01 | User | create and manage habits | I can track behaviors I want to improve |\\n| US-02 | User | log daily check-ins | I can stay consistent and accountable |\\n| US-03 | User | view my streaks and progress | I stay motivated by seeing results |\\n| US-04 | User | edit or delete habits | I can adjust my goals over time |\\n| US-05 | User | invite an accountability partner | I can stay committed with external support |\\n| US-06 | Partner | view my partner’s progress | I can encourage them and keep them accountable |\\n| US-07 | User | receive reminders or notifications | I don’t forget to log my habits |\\n| US-08 | Admin | manage users and reported content | the platform remains safe and reliable |\\n\\n---\\n\\n## “But what if…?” Questions & Quality Attributes\\n\\n### US-01: User creates and manages habits\\n\\n- **But what if a user creates hundreds of habits?**  \\n  → *Performance, Scalability*\\n\\n- **But what if the system needs to support new habit types in the future?**  \\n  → *Modifiability*\\n\\n---\\n\\n### US-02: User logs daily check-ins\\n\\n- **But what if many users log check-ins at the same time (e.g., midnight)?**  \\n  → *Scalability, Performance*\\n\\n- **But what if a check-in fails due to network issues?**  \\n  → *Availability, Reliability*\\n\\n---\\n\\n### US-03: User views streaks and progress\\n\\n- **But what if streak calculations become slow with large datasets?**  \\n  → *Performance*\\n\\n- **But what if the streak logic changes (e.g., flexible schedules)?**  \\n  → *Modifiability, Testability*\\n\\n---\\n\\n### US-04: User edits or deletes habits\\n\\n- **But what if deleting a habit causes inconsistent data (e.g., orphaned check-ins)?**  \\n  → *Data Integrity, Security*\\n\\n- **But what if users accidentally delete important habits?**  \\n  → *Usability*\\n\\n---\\n\\n### US-05: User invites an accountability partner\\n\\n- **But what if invitations are abused (spam or harassment)?**  \\n  → *Security*\\n\\n- **But what if the partner system needs expansion (groups instead of pairs)?**  \\n  → *Scalability, Modifiability*\\n\\n---\\n\\n### US-06: Partner views progress\\n\\n- **But what if unauthorized users try to access private habit data?**  \\n  → *Security*\\n\\n- **But what if real-time updates are expected but not supported?**  \\n  → *Usability, Availability*\\n\\n---\\n\\n### US-07: User receives reminders\\n\\n- **But what if notifications fail or are delayed?**  \\n  → *Availability*\\n\\n- **But what if users want customizable notification settings?**  \\n  → *Usability, Modifiability*\\n\\n---\\n\\n### US-08: Admin manages users\\n\\n- **But what if admin actions accidentally delete critical data?**  \\n  → *Security, Reliability*\\n\\n- **But what if the number of users grows significantly?**  \\n  → *Scalability*\\n\\n---\\n\\n## Summary of Key Quality Attributes\\n\\n- **Performance** → Fast habit tracking and streak calculations  \\n- **Scalability** → Supporting many users and habits  \\n- **Availability** → Reliable daily check-ins and access  \\n- **Security** → Protecting user data and relationships  \\n- **Modifiability** → Adapting habit logic and features  \\n- **Testability** → Ensuring correctness of streak logic and APIs  \\n- **Usability** → Simple, motivating user experience  \\n- **Deployability** → Easy local setup and iteration.\\n\\n---\\n\\n## Quality Attribute Scenarios\\n\\n### US-01: User creates and manages habits\\n\\n| Part | Description |\\n|------|-------------|\\n| **Source** | A user with 100+ habits |\\n| **Stimulus** | Creates a new habit |\\n| **Artifact** | Habit management service |\\n| **Environment** | Normal operation |\\n| **Response** | Habit is created successfully |\\n| **Response Measure** | Response time < 1 second |\\n\\n---\\n\\n### US-02: User logs daily check-ins\\n\\n| Part | Description |\\n|------|-------------|\\n| **Source** | 10,000 concurrent users |\\n| **Stimulus** | Log check-ins at midnight |\\n| **Artifact** | Check-in service |\\n| **Environment** | Peak load |\\n| **Response** | All check-ins are processed |\\n| **Response Measure** | 99.9% processed in < 2 seconds |\\n\\n---\\n\\n### US-03: User views streaks and progress\\n\\n| Part | Description |\\n|------|-------------|\\n| **Source** | A user with 1,000+ check-ins |\\n| **Stimulus** | Views streaks |\\n| **Artifact** | Streak calculation service |\\n| **Environment** | Normal operation |\\n| **Response** | Streaks are displayed correctly |\\n| **Response Measure** | Response time < 2 seconds |\\n\\n---\\n\\n### US-04: User edits or deletes habits\\n\\n| Part | Description |\\n|------|-------------|\\n| **Source** | A user |\\n| **Stimulus** | Deletes a habit |\\n| **Artifact** | Habit management service |\\n| **Environment** | Normal operation |\\n| **Response** | Habit is deleted without orphaned data |\\n| **Response Measure** | Data integrity maintained |\\n\\n---\\n\\n### US-05: User invites an accountability partner\\n\\n| Part | Description |\\n|------|-------------|\\n| **Source** | A user |\\n| **Stimulus** | Sends multiple invitations |\\n| **Artifact** | Invitation service |\\n| **Environment** | Normal operation |\\n| **Response** | Invitations are sent securely |\\n| **Response Measure** | No spam or abuse detected |\\n\\n---\\n\\n### US-06: Partner views progress\\n\\n| Part | Description |\\n|------|-------------|\\n| **Source** | A partner |\\n| **Stimulus** | Views user progress |\\n| **Artifact** | Progress viewing service |\\n| **Environment** | Normal operation |\\n| **Response** | Progress is displayed correctly |\\n| **Response Measure** | Response time < 1 second |\\n\\n---\\n\\n### US-07: User receives reminders\\n\\n| Part | Description |\\n|------|-------------|\\n| **Source** | Notification system |\\n| **Stimulus** | Sends reminders |\\n| **Artifact** | Notification service |\\n| **Environment** | Normal operation |\\n| **Response** | Reminders are delivered on time |\\n| **Response Measure** | 99% delivered within 1 minute |\\n\\n---\\n\\n### US-08: Admin manages users\\n\\n| Part | Description |\\n|------|-------------|\\n| **Source** | An admin |\\n| **Stimulus** | Deletes a user |\\n| **Artifact** | User management service |\\n| **Environment** | Normal operation |\\n| **Response** | User is deleted securely |\\n| **Response Measure** | No critical data lost |\\n\\n---\\n\\n## Prioritization of Scenarios\\n\\n| Scenario | Business Importance | Technical Risk | Why? |\\n|----------|----------------------|----------------|------|\\n| US-02 | High | High | Critical for user engagement and technically challenging |\\n| US-03 | High | High | Key motivator for users, complex logic |\\n| US-01 | High | Medium | Core functionality, moderate complexity |\\n| US-07 | High | Medium | Essential for habit tracking, manageable risk |\\n| US-04 | Medium | High | Important for data integrity, technically challenging |\\n| US-08 | Medium | Medium | Necessary for platform integrity, moderate complexity |\\n| US-05 | Low | Medium | Nice-to-have, manageable risk |\\n| US-06 | Low | Low | Low priority, simple implementation |\\n\\n---\\n\\n## Decision Matrix Criteria\\n\\n| Criterion | Why it matters? |\\n|-----------|-----------------|\\n| Performance | Ensures fast and responsive user experience |\\n| Scalability | Supports growth in users and data |\\n| Availability | Guarantees reliable access and operations |\\n| Security | Protects user data and prevents abuse |\\n| Modifiability | Adapts to future requirements |\\n\\n---\\n\\n## Criterion Weights\\n\\n| Criterion | Weight |\\n|-----------|-------|\\n| Performance | 30 |\\n| Scalability | 25 |\\n| Availability | 20 |\\n| Security | 15 |\\n| Modifiability | 10 |\\n\\n---\\n\\n## Frontend Framework Options\\n\\n| Framework | Performance | Scalability | Availability | Security | Modifiability | Total |\\n|-----------|-------------|-------------|--------------|----------|---------------|-------|\\n| React | 5 | 5 | 4 | 4 | 5 | 4.75 |\\n| Angular | 4 | 4 | 4 | 5 | 4 | 4.25 |\\n| Vue.js | 5 | 4 | 4 | 4 | 5 | 4.5 |\\n| Svelte | 5 | 4 | 3 | 4 | 5 | 4.3 |\\n\\n---\\n\\n## Backend Framework Options\\n\\n| Framework | Performance | Scalability | Availability | Security | Modifiability | Total |\\n|-----------|-------------|-------------|--------------|----------|---------------|-------|\\n| Node.js | 5 | 5 | 4 | 4 | 5 | 4.75 |\\n| Django | 4 | 4 | 5 | 5 | 4 | 4.5 |\\n| Spring Boot | 5 | 5 | 5 | 5 | 4 | 4.8 |\\n| Ruby on Rails | 4 | 4 | 4 | 4 | 4 | 4.0 |\\n\\n---\\n\\n## Database Options\\n\\n| Database | Performance | Scalability | Availability | Security | Modifiability | Total |\\n|----------|-------------|-------------|--------------|----------|---------------|-------|\\n| PostgreSQL | 5 | 5 | 5 | 5 | 5 | 5.0 |\\n| MySQL | 4 | 4 | 4 | 4 | 4 | 4.0 |\\n| MongoDB | 5 | 5 | 4 | 4 | 5 | 4.6 |\\n| Firebase | 4 | 4 | 5 | 4 | 4 | 4.2 |\"}",
+                  "id": "call_a12LlQIduIdnGhfVkJvApsc8__vscode-1777450727633"
+                }
+              ],
+              "toolInputRetry": 0,
+              "id": "87e6c2c4-bc0b-45c2-89aa-a8843d30756b",
+              "timestamp": 1777451936442
+            },
+            {
+              "response": "The plan has been successfully created and saved as `untitled:plan-habitForge.prompt.md`. Let me know if you need further refinements or additional tasks!",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "410e1c88-cdd1-47f6-9fa3-d73f6c27d64f",
+              "timestamp": 1777451939213
+            }
+          ],
+          "toolCallResults": {
+            "call_a12LlQIduIdnGhfVkJvApsc8__vscode-1777450727633": {
+              "$mid": 20,
+              "content": [
+                {
+                  "$mid": 23,
+                  "value": {
+                    "node": {
+                      "type": 1,
+                      "ctor": 2,
+                      "ctorName": "CI",
+                      "children": [
+                        {
+                          "type": 2,
+                          "priority": 9007199254740991,
+                          "text": "The following files were successfully edited:",
+                          "lineBreakBefore": false
+                        },
+                        {
+                          "type": 2,
+                          "priority": 9007199254740991,
+                          "text": "\n",
+                          "lineBreakBefore": false
+                        },
+                        {
+                          "type": 2,
+                          "priority": 9007199254740991,
+                          "text": "untitled:plan-habitForge.prompt.md",
+                          "lineBreakBefore": false
+                        },
+                        {
+                          "type": 2,
+                          "priority": 9007199254740991,
+                          "text": "\n",
+                          "lineBreakBefore": false
+                        }
+                      ],
+                      "props": {},
+                      "references": []
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "resolvedModel": "gpt-4o-2024-11-20",
+          "modelMessageId": "b2853e7b-af41-406f-ae1b-11189576b138",
+          "responseId": "fe3d037f-59d4-4736-bd0d-8052468a9414",
+          "sessionId": "5f2b3959-c544-4e0a-adfe-34adf21830f2",
+          "agentId": "github.copilot.editsAgent"
+        },
+        "details": "GPT-4o • 1x"
+      },
+      "responseMarkdownInfo": [],
+      "followups": [],
+      "modelState": {
+        "value": 1,
+        "completedAt": 1777451939242
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timeSpentWaiting": 0
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: habitforge_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: habitforge_user
+      POSTGRES_PASSWORD: habitforge_password
+      POSTGRES_DB: habitforge_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ./seed.sql:/docker-entrypoint-initdb.d/2-seed.sql
+
+  backend:
+    image: node:22
+    container_name: habitforge_backend
+    working_dir: /usr/src/app
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://habitforge_user:habitforge_password@postgres:5432/habitforge_db
+    command: ["sh", "-c", "npm install && npm run dev"]
+
+  frontend:
+    image: node:22
+    container_name: habitforge_frontend
+    working_dir: /usr/src/app
+    volumes:
+      - ./client:/usr/src/app
+      - /usr/src/app/node_modules
+    ports:
+      - "5173:5173"
+    command: ["sh", "-c", "npm install && npm install @vitejs/plugin-react --save-dev && npm run dev -- --host"]
+
+volumes:
+  postgres_data:
