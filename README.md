@@ -1,5 +1,7 @@
 # HabitForge
 
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/42UwNkYc)
+
 ## Overview
 HabitForge is a full-stack application for habit tracking and accountability. It features a React (Vite) frontend and a Node.js/Express backend with a PostgreSQL database managed by Prisma ORM.
 
